@@ -3393,6 +3393,63 @@ body.light-theme .auth-page {
 }
 
 /* ============================================================
+   CONFIANZA — banda de dos columnas: texto y lista de garantías
+   ============================================================ */
+.trust {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 3rem;
+  align-items: center;
+  padding: var(--section-gap) var(--px-desktop);
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.trust-copy h2 {
+  font-size: var(--fs-h2);
+  margin: 1rem 0;
+}
+
+.trust-copy p {
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+  max-width: 46ch;
+}
+
+.trust-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.trust-list li {
+  display: flex;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.trust-list i {
+  flex: none;
+  font-size: 1.5rem;
+  color: var(--accent-ink);
+}
+
+.trust-list strong {
+  color: var(--text-primary);
+}
+
+@media (max-width: 768px) {
+  .trust { grid-template-columns: 1fr; gap: 2rem; padding-inline: var(--px-mobile); }
+}
+
+/* ============================================================
    PREGUNTAS FRECUENTES — <details> nativo, sin JS
    ============================================================ */
 .faq {
