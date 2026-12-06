@@ -5,6 +5,8 @@
 // terminados, se reparte quién es destacado y se arman con ellos "Lo último"
 // y "Próximas fechas". Sin JS se ve la cuadrícula en el orden del HTML.
 // ============================================
+import { compararEventos } from './orden-eventos.mjs';
+
 (() => {
   const grid = document.querySelector('.blog-events .blog-grid');
   if (!grid) return;
@@ -31,15 +33,13 @@
   });
   events.filter((e) => e.status === 'Terminó').forEach((e) => e.post.remove());
 
-  // El mismo orden que scripts/eventos.mjs: primero lo que viene (el más cercano antes),
-  // después lo que está en curso (lo que termina antes, primero) y al final lo que no tiene
-  // fecha. sort es estable: los "por confirmar" quedan en el orden del HTML.
+  // El mismo orden que scripts/eventos.mjs (orden-eventos.mjs); sort es estable: los
+  // "por confirmar" quedan en el orden del HTML.
   const iso = today.toLocaleDateString('en-CA');
-  const group = (e) => (!e.date ? 2 : e.date < iso ? 1 : 0);
+  const cuando = (e) => ({ inicio: e.date, fin: e.end });
   const ranked = events
     .filter((e) => e.status !== 'Terminó')
-    .sort((a, b) => group(a) - group(b)
-      || (group(a) === 1 ? a.end.localeCompare(b.end) : group(a) === 0 ? a.date.localeCompare(b.date) : 0));
+    .sort((a, b) => compararEventos(cuando(a), cuando(b), iso));
   ranked.forEach((e) => grid.appendChild(e.post));
 
   // Fecha legible de cada tarjeta ("Bogotá · 9–17 ene 2027"), antes de sumarle el chip de estado

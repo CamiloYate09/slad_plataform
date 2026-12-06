@@ -131,6 +131,12 @@ if (navToggle && navLinks) {
   if (navOverlay) navOverlay.addEventListener('click', () => setMenu(false));
   // Close mobile menu on anchor click
   navLinks.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setMenu(false)));
+  // Escape cierra el menú y devuelve el foco al botón que lo abrió
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !navLinks.classList.contains('active')) return;
+    setMenu(false);
+    navToggle.focus();
+  });
 }
 
 // ============================================

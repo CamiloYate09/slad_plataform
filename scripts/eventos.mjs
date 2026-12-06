@@ -10,6 +10,7 @@
 // ponytail: regex sobre el sitemap y el JSON-LD en vez de un parser; basta mientras Tuboleta use Drupal + schema.org
 import { readFile, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
+import { compararEventos } from '../static/js/orden-eventos.mjs';
 
 const SITE = 'https://citystream.tech/eventos.json';
 const SITEMAP = 'https://www.tuboleta.com/sitemap.xml';
@@ -49,15 +50,8 @@ const plain = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerC
 const key = (s) => plain(s).replace(/[^a-z0-9]+/g, ' ').trim();
 const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Bogota' }); // YYYY-MM-DD
 
-// Orden del blog: primero lo que está por venir (del más cercano al más lejano) y después lo que
-// ya empezó y sigue en curso (lo que termina antes, primero). Así una obra que lleva semanas en
-// cartelera no le quita el primer lugar a un concierto de la próxima semana.
-export const order = (a, b, hoy = today) => {
-  const enCurso = (e) => (e.inicio < hoy ? 1 : 0);
-  return enCurso(a) - enCurso(b)
-    || (enCurso(a) ? a.fin.localeCompare(b.fin) : a.inicio.localeCompare(b.inicio))
-    || a.nombre.localeCompare(b.nombre);
-};
+// El orden vive en static/js/orden-eventos.mjs, que también usa blog.js
+export const order = (a, b, hoy = today) => compararEventos(a, b, hoy);
 
 // La ciudad como palabra en cualquier parte del texto: "Bogotá D.C.", "Teatro Colsubsidio, Bogotá"
 export function city(name) {
@@ -150,6 +144,28 @@ export function region(html, name, body) {
   const re = new RegExp(`(<!-- eventos:auto:${name} -->)[\\s\\S]*?(\\s*<!-- /eventos:auto:${name} -->)`);
   if (!re.test(html)) throw new Error(`blog.html sin la región eventos:auto:${name}`);
   return html.replace(re, (_, open, close) => `${open}${body ? `\n${body}` : ''}${close}`);
+}
+
+// Lo curado a mano que ya terminó sale del HTML y del JSON-LD. blog.js solo lo esconde; los
+// buscadores y quien navega sin JS lo seguirían viendo (y como evento vigente en el JSON-LD).
+// Sin fecha de fin se usa la de inicio; un nodo sin fecha legible no se toca.
+export function pruneEnded(html, hoy = today) {
+  const sinFichas = html.replace(
+    /[ \t]*<article[^>]*data-kind="evento"[^>]*data-end="(\d{4}-\d{2}-\d{2})"[\s\S]*?<\/article>\n?/g,
+    (ficha, fin) => (fin < hoy ? '' : ficha),
+  );
+  return sinFichas.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g, (script, open, raw, close) => {
+    let data;
+    try { data = JSON.parse(raw); } catch { return script; }
+    if (!Array.isArray(data)) return script;
+    const vigentes = data.filter((n) => {
+      if (!isEvent(n)) return true;
+      const fin = day(n.endDate || n.startDate);
+      return !FECHA.test(fin) || fin >= hoy;
+    });
+    if (vigentes.length === data.length) return script;
+    return `${open}\n${JSON.stringify(vigentes, null, 2).replace(/^/gm, '  ')}\n  ${close}`;
+  });
 }
 
 // ¿Ya está a mano en blog.html? Por enlace exacto o porque el nombre contiene
@@ -267,7 +283,7 @@ async function main() {
     .sort(order);
 
   // eventos.json guarda todo lo próximo; solo al pintar se quita lo que ya está a mano
-  const html = await readFile('blog.html', 'utf8');
+  const html = pruneEnded(await readFile('blog.html', 'utf8'));
   const isCurated = curatedBy(html);
   const shown = eventos.filter((e) => !isCurated(e));
   await writeFile('blog.html', region(html, 'grid', shown.slice(0, GRID).map(article).join('\n')));

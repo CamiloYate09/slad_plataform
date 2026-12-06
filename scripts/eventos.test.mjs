@@ -1,7 +1,7 @@
 // node scripts/eventos.test.mjs — sin red; falla si se rompe el parseo, el filtro de ciudad, el escape o los duplicados.
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { city, day, parseEvent, article, region, valid, curatedBy, order } from './eventos.mjs';
+import { city, day, parseEvent, article, region, valid, curatedBy, order, pruneEnded } from './eventos.mjs';
 
 const ld = (o) => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': [o] })}</script>`;
 const url = 'https://www.tuboleta.com/es/eventos/x';
@@ -80,4 +80,21 @@ const e = (nombre, inicio, fin) => ({ nombre, inicio, fin });
 const orden = [e('Totoro', '2026-11-01', '2026-12-20'), e('Concierto', '2026-12-05', '2026-12-05'), e('Obra', '2026-11-10', '2026-11-30'), e('Hoy', '2026-11-27', '2026-11-27')]
   .sort((x, y) => order(x, y, hoy)).map((x) => x.nombre);
 assert.deepEqual(orden, ['Hoy', 'Concierto', 'Obra', 'Totoro'], 'primero lo que viene; lo que ya empezó después, por fecha de fin');
+
+// Lo curado que ya terminó sale del HTML y del JSON-LD; lo vigente y las guías no se tocan
+const ficha = (fin) => `        <article class="blog-post" data-city="Bogotá" data-kind="evento" data-date="2026-11-19" data-end="${fin}">\n          <h2 class="blog-post__title">F ${fin}</h2>\n        </article>\n`;
+const ldPage = (...nodos) => `<script type="application/ld+json">\n  ${JSON.stringify(nodos, null, 2).replace(/\n/g, '\n  ')}\n  </script>`;
+const nodo = (name, startDate, endDate) => ({ '@type': 'MusicEvent', name, startDate, ...(endDate && { endDate }) });
+const guia = '        <article class="blog-post" data-kind="guía"><h2 class="blog-post__title">Guía</h2></article>\n';
+const sucio = ldPage(nodo('Viejo', '2026-11-19T15:00:00-05:00'), nodo('Largo', '2026-12-01', '2027-01-17'), { '@type': 'FAQPage' }, nodo('Sin fecha'))
+  + `\n${ficha('2026-11-19')}${ficha('2027-01-17')}${guia}`;
+const limpio = pruneEnded(sucio, '2026-12-05');
+assert.ok(!limpio.includes('F 2026-11-19') && !limpio.includes('Viejo'), 'terminado: fuera');
+assert.ok(limpio.includes('F 2027-01-17') && limpio.includes('Largo') && limpio.includes('FAQPage') && limpio.includes('Sin fecha'), 'vigentes, no eventos y sin fecha: se quedan');
+assert.ok(limpio.includes('Guía'), 'las guías no cuentan');
+assert.equal(pruneEnded(limpio, '2026-12-05'), limpio, 'idempotente');
+assert.equal(pruneEnded(sucio, '2026-11-19'), sucio, 'el último día todavía cuenta');
+JSON.parse(limpio.match(/<script[^>]*>([\s\S]*?)<\/script>/)[1]); // el JSON-LD sigue siendo válido
+assert.equal(pruneEnded(blog, '2000-01-01'), blog, 'blog.html real: antes de todo no se quita nada');
+assert.ok(!/data-kind="evento" data-date="\d{4}-\d{2}-\d{2}" data-end/.test(pruneEnded(blog, '2099-01-01')), 'blog.html real: en 2099 no queda ficha');
 console.log('ok');
