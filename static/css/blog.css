@@ -3,7 +3,7 @@
    Solo lo carga blog.html, después de style.min.css (tokens y barra/pie).
    La cuadrícula es nativa: el primer artículo visible (el más relevante) ocupa
    todo el ancho, los dos siguientes van a media columna y el resto son tarjetas.
-   blog.js reparte las clases is-main / is-hero según el filtro y la fecha.
+   blog.js ordena por fecha y reparte las clases is-main / is-hero según el filtro.
    ============================================ */
 .blog {
   position: relative;
@@ -120,7 +120,10 @@
   gap: 0.35rem;
 }
 
-.blog-filter[hidden] {
+/* Filtro, cinta y Próximas fechas los muestra blog.js */
+.blog-filter[hidden],
+.blog-ticker[hidden],
+.blog-side[hidden] {
   display: none;
 }
 
@@ -462,8 +465,9 @@
   color: var(--text-secondary);
 }
 
-.blog-post.is-past {
-  opacity: 0.6;
+/* Guías: debajo de los eventos, siempre en la columna principal */
+.blog-guides {
+  grid-column: 1;
 }
 
 @media (min-width: 620px) {
@@ -474,6 +478,17 @@
   .blog-post.is-main {
     grid-column: 1 / -1;
     min-height: 480px;
+  }
+
+  /* La última tarjeta, si queda sola en su fila (blog.js): a todo el ancho, foto y texto lado a lado */
+  .blog-post.is-wide {
+    grid-column: 1 / -1;
+  }
+
+  .blog-post.is-wide:not(.is-hero) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    align-items: center;
   }
 }
 

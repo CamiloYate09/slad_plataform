@@ -74,7 +74,7 @@ assert.ok(!pasado({ ...ev, nombre: 'Hay Festival Cartagena 2028' }), 'un curado 
 assert.equal(region(region(page, 'grid', html), 'grid', ''), page, 'reescribir la región es idempotente');
 
 const blog = await readFile(new URL('../blog.html', import.meta.url), 'utf8');
-region(region(blog, 'grid', ''), 'rank', ''); // lanza si falta alguna región
+region(blog, 'grid', ''); // lanza si falta la región
 const hoy = '2026-11-27';
 const e = (nombre, inicio, fin) => ({ nombre, inicio, fin });
 const orden = [e('Totoro', '2026-11-01', '2026-12-20'), e('Concierto', '2026-12-05', '2026-12-05'), e('Obra', '2026-11-10', '2026-11-30'), e('Hoy', '2026-11-27', '2026-11-27')]

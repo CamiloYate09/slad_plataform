@@ -8,7 +8,7 @@
  *  evento `activate` limpia caches obsoletas automaticamente.
  * ============================================================ */
 
-const CACHE_VERSION = 'v36'; // v36: hero con la palabra que rota (index.html, main.js, style.min.css)
+const CACHE_VERSION = 'v37'; // v37: menú móvil y scroll de anclas en main.js; v36: hero con la palabra que rota
 const CACHE_NAME = `citystream-${CACHE_VERSION}`;
 
 // Shell estatico: archivos cacheados en install para offline-first
@@ -66,6 +66,15 @@ function isAuthPage(url) {
   return AUTH_PAGES.includes(path);
 }
 
+// Guarda una copia de las respuestas buenas del mismo origen y devuelve la original
+function cacheCopy(req, response) {
+  if (response && response.status === 200 && response.type === 'basic') {
+    const clone = response.clone();
+    caches.open(CACHE_NAME).then((c) => c.put(req, clone));
+  }
+  return response;
+}
+
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
@@ -89,11 +98,7 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(req)
         .then((response) => {
-          if (response && response.status === 200 && response.type === 'basic') {
-            const clone = response.clone();
-            caches.open(CACHE_NAME).then((c) => c.put(req, clone));
-          }
-          return response;
+          return cacheCopy(req, response);
         })
         .catch(() => caches.match(req).then((cached) => cached || caches.match('/offline.html')))
     );
@@ -105,11 +110,7 @@ self.addEventListener('fetch', (event) => {
     caches.match(req).then((cached) => {
       const fetchPromise = fetch(req)
         .then((response) => {
-          if (response && response.status === 200 && response.type === 'basic') {
-            const clone = response.clone();
-            caches.open(CACHE_NAME).then((c) => c.put(req, clone));
-          }
-          return response;
+          return cacheCopy(req, response);
         })
         .catch(() => null);
       // fetchPromise siempre es una promesa: sin red resuelve a null. Solo una página (navegación)

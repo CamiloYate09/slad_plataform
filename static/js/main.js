@@ -119,46 +119,31 @@ const navToggle = document.querySelector('.nav-toggle');
 const navLinks = document.querySelector('.nav-links');
 const navOverlay = document.querySelector('.nav-overlay');
 
+function setMenu(open) {
+  navLinks.classList.toggle('active', open);
+  if (navOverlay) navOverlay.classList.toggle('active', open);
+  navToggle.setAttribute('aria-expanded', String(open));
+  navToggle.setAttribute('aria-label', open ? 'Cerrar menu' : 'Abrir menu');
+}
+
 if (navToggle && navLinks) {
-  navToggle.addEventListener('click', () => {
-    const isOpen = navLinks.classList.toggle('active');
-    if (navOverlay) navOverlay.classList.toggle('active');
-    navToggle.setAttribute('aria-expanded', isOpen);
-    navToggle.setAttribute('aria-label', isOpen ? 'Cerrar menu' : 'Abrir menu');
-  });
+  navToggle.addEventListener('click', () => setMenu(!navLinks.classList.contains('active')));
+  if (navOverlay) navOverlay.addEventListener('click', () => setMenu(false));
+  // Close mobile menu on anchor click
+  navLinks.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setMenu(false)));
 }
-
-if (navOverlay) {
-  navOverlay.addEventListener('click', () => {
-    navLinks.classList.remove('active');
-    navOverlay.classList.remove('active');
-    navToggle.setAttribute('aria-expanded', 'false');
-    navToggle.setAttribute('aria-label', 'Abrir menu');
-  });
-}
-
-// Close mobile menu on anchor click
-document.querySelectorAll('.nav-links a').forEach(link => {
-  link.addEventListener('click', () => {
-    navLinks.classList.remove('active');
-    if (navOverlay) navOverlay.classList.remove('active');
-    if (navToggle) {
-      navToggle.setAttribute('aria-expanded', 'false');
-      navToggle.setAttribute('aria-label', 'Abrir menu');
-    }
-  });
-});
 
 // ============================================
 // SMOOTH SCROLL for anchor links
 // ============================================
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-  anchor.addEventListener('click', function (e) {
+document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+  anchor.addEventListener('click', (e) => {
+    const id = anchor.getAttribute('href');
+    // "#" solo no es un selector válido: se deja al navegador
+    const target = id.length > 1 && document.querySelector(id);
+    if (!target) return;
     e.preventDefault();
-    const target = document.querySelector(this.getAttribute('href'));
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth' });
-    }
+    target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
   });
 });
 

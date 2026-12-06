@@ -1,5 +1,5 @@
 // Trae eventos de Tuboleta (sitemap + JSON-LD schema.org/Event) y los escribe
-// en blog.html entre los comentarios <!-- eventos:auto:* -->, más eventos.json.
+// en blog.html entre los comentarios <!-- eventos:auto:grid -->, más eventos.json.
 // Lo corre .github/workflows/pages.yml. Sin dependencias, Node >= 18.
 //
 //   node scripts/eventos.mjs            # scrapea (cron / manual)
@@ -18,8 +18,7 @@ const UA = { 'user-agent': 'CityStreamBot/1.0 (+https://citystream.tech)' };
 const SCRAPE = process.env.SCRAPE !== '0';
 const MAX = Number.parseInt(process.env.MAX, 10) || 120; // fichas por run: el primer run tiene ~500
 const BUDGET = 8 * 60e3; // el job tiene 15 min: el scrape para a los 8 y publica lo que lleve
-const GRID = 9; // eventos automáticos en la cuadrícula
-const RANK = 5; // y en "Próximas fechas"
+const GRID = 9; // eventos automáticos en la cuadrícula (blog.js arma con ella "Próximas fechas")
 const CITIES = { bogota: 'Bogotá', medellin: 'Medellín', cartagena: 'Cartagena' };
 const FORMA = /^\d{4}-\d{2}-\d{2}$/;
 // AAAA-MM-DD que existe en el calendario (2027-02-30 no)
@@ -147,13 +146,6 @@ export function article(e) {
         </article>`;
 }
 
-function rankItem(e) {
-  return `        <li data-date="${e.inicio}" data-end="${e.fin}">
-          <span class="blog-rank__n" aria-hidden="true"></span>
-          <div><a href="${esc(e.url)}" target="_blank" rel="noopener noreferrer">${esc(e.nombre)}</a><small>${esc(e.ciudad)} · <span class="blog-rank__when">${cuando(e).meta}</span></small></div>
-        </li>`;
-}
-
 export function region(html, name, body) {
   const re = new RegExp(`(<!-- eventos:auto:${name} -->)[\\s\\S]*?(\\s*<!-- /eventos:auto:${name} -->)`);
   if (!re.test(html)) throw new Error(`blog.html sin la región eventos:auto:${name}`);
@@ -278,9 +270,7 @@ async function main() {
   const html = await readFile('blog.html', 'utf8');
   const isCurated = curatedBy(html);
   const shown = eventos.filter((e) => !isCurated(e));
-  let out = region(html, 'grid', shown.slice(0, GRID).map(article).join('\n'));
-  out = region(out, 'rank', shown.slice(0, RANK).map(rankItem).join('\n'));
-  await writeFile('blog.html', out);
+  await writeFile('blog.html', region(html, 'grid', shown.slice(0, GRID).map(article).join('\n')));
   await writeFile('eventos.json', `${JSON.stringify({ generado: new Date().toISOString(), eventos, vistos: state.vistos }, null, 1)}\n`);
   console.log(`${eventos.length} eventos próximos; ${Math.min(shown.length, GRID)} en el blog`);
 }
