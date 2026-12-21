@@ -2370,6 +2370,15 @@ body.light-theme .news-card::after {
   width: 100%;
 }
 
+/* En claro, #f97316 sobre #fafafa mide ~2,7:1; el naranja oscuro de .bento-pill--hot llega a ~5:1 */
+body.light-theme .nav-links a.nav-active {
+  color: #b45309;
+}
+
+body.light-theme .nav-links a.nav-active::after {
+  background: #b45309;
+}
+
 /* ============================================
    ADD-FRONTEND-TRENDS-2026 — New styles
    ============================================ */
