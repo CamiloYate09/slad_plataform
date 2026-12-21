@@ -1795,7 +1795,18 @@ body.light-theme .bento-pill--hot {
 }
 
 .footer-col li {
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.15rem;
+}
+
+/* Enlaces del pie: el mismo ritmo de antes, pero con zona táctil de ~28px (antes 17px) */
+.footer-col li a,
+.footer-social a {
+  display: inline-block;
+  padding-block: 0.35rem;
+}
+
+.footer-social a::after {
+  bottom: calc(0.35rem - 2px); /* el subrayado sigue pegado al texto, no al borde del relleno */
 }
 
 .footer-col a {
@@ -1983,6 +1994,23 @@ body.light-theme .bento-pill--hot {
 
   .nav-overlay.active {
     display: block;
+  }
+
+  /* Con el menú abierto, #navbar (z-index 60) dejaba el botón por debajo del overlay (150) y del
+     panel (200): "Cerrar menu" no se podía pulsar. El navbar sube sobre el overlay, deja pasar los
+     toques de su zona vacía al overlay (que cierra el menú) y el botón queda sobre el panel. */
+  #navbar:has(.nav-links.active) {
+    z-index: 160;
+    pointer-events: none;
+  }
+
+  #navbar:has(.nav-links.active) > * {
+    pointer-events: auto;
+  }
+
+  .nav-toggle[aria-expanded='true'] {
+    position: relative;
+    z-index: 210;
   }
 
   .hero {
@@ -2863,7 +2891,8 @@ body.light-theme .legal-page {
   top: 50%;
   right: 0.5rem;
   transform: translateY(-50%);
-  padding: 0.35rem 0.6rem;
+  min-height: 2.25rem; /* zona táctil: antes 29px */
+  padding: 0.35rem 0.75rem;
   font-family: inherit;
   font-size: var(--fs-xs);
   font-weight: 600;
@@ -2880,6 +2909,7 @@ body.light-theme .legal-page {
 
 .auth-link-sm {
   align-self: flex-start;
+  padding-block: 0.5rem; /* zona táctil: antes 18px de alto */
   font-size: var(--fs-xs);
   color: var(--text-secondary);
   text-decoration: underline;
@@ -2896,15 +2926,16 @@ body.light-theme .legal-page {
   grid-template-columns: auto 1fr;
   gap: 0.65rem;
   align-items: start;
+  min-height: 2.75rem; /* toda la fila es la zona táctil de la casilla */
   font-size: var(--fs-xs);
   line-height: 1.6;
   color: var(--text-secondary);
 }
 
 .auth-check input {
-  margin-top: 0.15rem;
-  width: 1rem;
-  height: 1rem;
+  margin-top: 0.1rem;
+  width: 1.25rem;
+  height: 1.25rem;
   accent-color: var(--accent-ink);
 }
 
