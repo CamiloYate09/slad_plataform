@@ -1960,13 +1960,12 @@ body.light-theme .bento-pill--hot {
     position: fixed;
     top: 0;
     right: 0;
-    width: 75%;
-    max-width: 300px;
+    width: clamp(10rem, 42%, 300px); /* antes 75%: tapaba el logo (205px) en pantallas de 390px */
     height: 100vh;
     background: rgba(10, 10, 10, 0.98);
     -webkit-backdrop-filter: blur(20px);
     backdrop-filter: blur(20px);
-    padding: 5rem 2rem 2rem;
+    padding: 5rem 1.25rem 2rem;
     gap: 0.5rem;
     z-index: 200;
     border-left: 1px solid var(--border-base);
@@ -2008,7 +2007,8 @@ body.light-theme .bento-pill--hot {
     pointer-events: auto;
   }
 
-  .nav-toggle[aria-expanded='true'] {
+  .nav-toggle[aria-expanded='true'],
+  #navbar:has(.nav-links.active) .nav-logo {
     position: relative;
     z-index: 210;
   }
