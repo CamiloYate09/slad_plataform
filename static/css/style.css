@@ -2013,6 +2013,36 @@ body.light-theme .bento-pill--hot {
     z-index: 210;
   }
 
+  /* Abierto, el botón pasa de tres rayas a una X. El subconjunto de remixicon no trae
+     ri-close-line, así que se dibuja con dos barras. */
+  .nav-toggle[aria-expanded='true'] i {
+    visibility: hidden;
+  }
+
+  .nav-toggle[aria-expanded='true']::before,
+  .nav-toggle[aria-expanded='true']::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 2px;
+    margin: -1px 0 0 -10px;
+    border-radius: 1px;
+    background: currentColor;
+    transform: rotate(45deg);
+  }
+
+  .nav-toggle[aria-expanded='true']::after {
+    transform: rotate(-45deg);
+  }
+
+  /* Con el menú abierto el fondo no hace scroll (main.js pone la clase en <html>) */
+  html.menu-open,
+  html.menu-open body {
+    overflow: hidden;
+  }
+
   .hero {
     min-height: 70vh;
     padding: 4rem var(--px-mobile) 3rem;

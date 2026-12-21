@@ -124,6 +124,7 @@ function setMenu(open) {
   if (navOverlay) navOverlay.classList.toggle('active', open);
   navToggle.setAttribute('aria-expanded', String(open));
   navToggle.setAttribute('aria-label', open ? 'Cerrar menu' : 'Abrir menu');
+  document.documentElement.classList.toggle('menu-open', open); // style.css bloquea el scroll del fondo (solo en móvil)
 }
 
 if (navToggle && navLinks) {
