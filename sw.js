@@ -8,7 +8,7 @@
  *  evento `activate` limpia caches obsoletas automaticamente.
  * ============================================================ */
 
-const CACHE_VERSION = 'v45'; // v45: enlace activo del nav con contraste en tema claro (style.css); v44: panel del menú móvil más estrecho, logo completo (style.css); v43: menú móvil con icono X y sin scroll del fondo (main.js, style.css); v42: botón de cerrar del menú móvil pulsable y zonas táctiles más grandes (style.css); v41: portada más compacta y pie de página sin hueco (style.css e index.html); v40: style.min.css con backdrop-filter estándar (header y tarjetas de cristal sin desenfoque); v39: eventos.json primero por red (blog.js dibuja la cuadrícula con él); v38: sección de confianza en index.html y style.css; v37: menú móvil y scroll de anclas en main.js; v36: hero con la palabra que rota
+const CACHE_VERSION = 'v46'; // v46: hover del nav con contraste en tema claro (style.css); v45: enlace activo del nav con contraste en tema claro (style.css); v44: panel del menú móvil más estrecho, logo completo (style.css); v43: menú móvil con icono X y sin scroll del fondo (main.js, style.css); v42: botón de cerrar del menú móvil pulsable y zonas táctiles más grandes (style.css); v41: portada más compacta y pie de página sin hueco (style.css e index.html); v40: style.min.css con backdrop-filter estándar (header y tarjetas de cristal sin desenfoque); v39: eventos.json primero por red (blog.js dibuja la cuadrícula con él); v38: sección de confianza en index.html y style.css; v37: menú móvil y scroll de anclas en main.js; v36: hero con la palabra que rota
 const CACHE_NAME = `citystream-${CACHE_VERSION}`;
 
 // Shell estatico: archivos cacheados en install para offline-first

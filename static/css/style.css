@@ -2375,8 +2375,16 @@ body.light-theme .nav-links a.nav-active {
   color: #b45309;
 }
 
-body.light-theme .nav-links a.nav-active::after {
+body.light-theme .nav-links a::after {
   background: #b45309;
+}
+
+/* El hover del escritorio usaba el mismo naranja claro; en el menú móvil los enlaces
+   no cambian de color al pasar el cursor, así que no se toca */
+@media (min-width: 769px) {
+  body.light-theme .nav-links a:hover {
+    color: #b45309;
+  }
 }
 
 /* ============================================
