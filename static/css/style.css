@@ -507,7 +507,7 @@ body.no-transitions *::after {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: 6rem var(--px-desktop) 4rem;
+  padding: 5rem var(--px-desktop) 2rem; /* menos aire debajo: el teléfono queda pegado a la siguiente sección, no flotando */
   position: relative;
   overflow: hidden;
 }
@@ -531,7 +531,7 @@ body.no-transitions *::after {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 3rem;
+  gap: 2.25rem;
   text-align: center;
 }
 
@@ -1567,7 +1567,7 @@ body.light-theme .bento-pill--hot {
   display: flex;
   justify-content: center;
   gap: 1.25rem;
-  margin: 3rem 0 1rem;
+  margin: 0 0 2rem; /* antes 3rem 0 1rem: dejaba un hueco vacío entre la etiqueta y las columnas */
 }
 
 .footer-dot-eye {
@@ -1576,7 +1576,7 @@ body.light-theme .bento-pill--hot {
   border-radius: 50%;
   background-image: radial-gradient(var(--accent-cyan) 1.6px, transparent 1.6px);
   background-size: 9px 9px;
-  opacity: 0.35;
+  opacity: 0.55;
   animation: footer-dot-eye-blink 5s ease-in-out infinite;
 }
 
@@ -1585,9 +1585,9 @@ body.light-theme .bento-pill--hot {
 }
 
 @keyframes footer-dot-eye-blink {
-  0%, 88%, 100% { opacity: 0.35; transform: scaleY(1); }
-  92% { opacity: 0.5; transform: scaleY(0.1); }
-  96% { opacity: 0.35; transform: scaleY(1); }
+  0%, 88%, 100% { opacity: 0.55; transform: scaleY(1); }
+  92% { opacity: 0.7; transform: scaleY(0.1); }
+  96% { opacity: 0.55; transform: scaleY(1); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1753,7 +1753,7 @@ body.light-theme .bento-pill--hot {
   width: calc(100% - 72px);
   margin: var(--section-gap) auto 1.5rem;
   padding: 3rem var(--px-desktop) 2rem;
-  min-height: 430px;
+  min-height: 380px;
   display: flex;
   flex-direction: column;
   position: relative;
