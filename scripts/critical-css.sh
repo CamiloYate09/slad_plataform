@@ -24,7 +24,9 @@ trap 'rm -rf "$TMP"' EXIT
 
 PUPPETEER_SKIP_DOWNLOAD=1 npm i --prefix "$TMP" --silent --no-audit --no-fund critical@7.2.1 lightningcss-cli@1.30.2 >/dev/null
 
-"$TMP/node_modules/.bin/lightningcss" --minify "$ROOT/static/css/style.css" -o "$ROOT/static/css/style.min.css"
+# --targets: sin él lightningcss no añade prefijos y, si una regla repite backdrop-filter,
+# se queda con la última declaración (en style.css, la primera es la del prefijo -webkit-).
+"$TMP/node_modules/.bin/lightningcss" --minify --targets 'chrome 100, edge 100, firefox 100, safari 15, ios_saf 15' "$ROOT/static/css/style.css" -o "$ROOT/static/css/style.min.css"
 echo "style.min.css: $(( $(wc -c < "$ROOT/static/css/style.min.css") / 1024 )) KB (style.css: $(( $(wc -c < "$ROOT/static/css/style.css") / 1024 )) KB)"
 
 PUPPETEER_EXECUTABLE_PATH="${CHROME_PATH:-/usr/bin/google-chrome}" \

@@ -8,7 +8,7 @@
  *  evento `activate` limpia caches obsoletas automaticamente.
  * ============================================================ */
 
-const CACHE_VERSION = 'v39'; // v39: eventos.json primero por red (blog.js dibuja la cuadrícula con él); v38: sección de confianza en index.html y style.css; v37: menú móvil y scroll de anclas en main.js; v36: hero con la palabra que rota
+const CACHE_VERSION = 'v40'; // v40: style.min.css con backdrop-filter estándar (header y tarjetas de cristal sin desenfoque); v39: eventos.json primero por red (blog.js dibuja la cuadrícula con él); v38: sección de confianza en index.html y style.css; v37: menú móvil y scroll de anclas en main.js; v36: hero con la palabra que rota
 const CACHE_NAME = `citystream-${CACHE_VERSION}`;
 
 // Shell estatico: archivos cacheados en install para offline-first
