@@ -8,7 +8,7 @@
  *  evento `activate` limpia caches obsoletas automaticamente.
  * ============================================================ */
 
-const CACHE_VERSION = 'v38'; // v38: sección de confianza en index.html y style.css; v37: menú móvil y scroll de anclas en main.js; v36: hero con la palabra que rota
+const CACHE_VERSION = 'v39'; // v39: eventos.json primero por red (blog.js dibuja la cuadrícula con él); v38: sección de confianza en index.html y style.css; v37: menú móvil y scroll de anclas en main.js; v36: hero con la palabra que rota
 const CACHE_NAME = `citystream-${CACHE_VERSION}`;
 
 // Shell estatico: archivos cacheados en install para offline-first
@@ -93,8 +93,8 @@ self.addEventListener('fetch', (event) => {
   //     completa rompería la reproducción en Safari. Siempre red.
   if (url.pathname.startsWith('/static/media/')) return;
 
-  // 1c. El blog cambia cada 3 h (eventos automáticos): red primero, caché solo sin conexión.
-  if (url.pathname.replace(/(\/index)?\.html$/, '').replace(/\/$/, '') === '/blog') {
+  // 1c. El blog y eventos.json cambian cada 3 h (eventos automáticos): red primero, caché solo sin conexión.
+  if (url.pathname === '/eventos.json' || url.pathname.replace(/(\/index)?\.html$/, '').replace(/\/$/, '') === '/blog') {
     event.respondWith(
       fetch(req)
         .then((response) => {

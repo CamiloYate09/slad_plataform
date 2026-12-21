@@ -11,31 +11,19 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { compararEventos } from '../static/js/orden-eventos.mjs';
+import { PREFIX, CITIES, FECHA, valid, article } from '../static/js/evento.mjs';
+
+export { valid, article };
 
 const SITE = 'https://citystream.tech/eventos.json';
 const SITEMAP = 'https://www.tuboleta.com/sitemap.xml';
-const PREFIX = 'https://www.tuboleta.com/es/eventos/';
 const UA = { 'user-agent': 'CityStreamBot/1.0 (+https://citystream.tech)' };
 const SCRAPE = process.env.SCRAPE !== '0';
 const MAX = Number.parseInt(process.env.MAX, 10) || 120; // fichas por run: el primer run tiene ~500
 const BUDGET = 8 * 60e3; // el job tiene 15 min: el scrape para a los 8 y publica lo que lleve
 const GRID = 9; // eventos automáticos en la cuadrícula (blog.js arma con ella "Próximas fechas")
-const CITIES = { bogota: 'Bogotá', medellin: 'Medellín', cartagena: 'Cartagena' };
-const FORMA = /^\d{4}-\d{2}-\d{2}$/;
-// AAAA-MM-DD que existe en el calendario (2027-02-30 no)
-const FECHA = {
-  test: (d) => {
-    if (typeof d !== 'string' || !FORMA.test(d)) return false;
-    const t = Date.parse(`${d}T12:00:00Z`);
-    return !Number.isNaN(t) && new Date(t).toISOString().slice(0, 10) === d;
-  },
-};
-const MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
-const DIA = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
-
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const get = (url) => fetch(url, { headers: UA, signal: AbortSignal.timeout(15000) });
-const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 // Entidades HTML en una sola pasada (así "&amp;quot;" queda "&quot;", no '"'): numéricas y las del español
 const NAMED = { amp: '&', quot: '"', apos: "'", lt: '<', gt: '>', nbsp: ' ', ndash: '–', mdash: '—', iexcl: '¡', iquest: '¿', laquo: '«', raquo: '»', ntilde: 'ñ', Ntilde: 'Ñ', uuml: 'ü', Uuml: 'Ü' };
 for (const v of 'aeiouAEIOU') NAMED[`${v}acute`] = `${v}\u0301`.normalize('NFC');
@@ -69,11 +57,6 @@ function cityOf(location) {
   }
   return null;
 }
-
-// Las mismas reglas para lo recién leído y para lo que vuelve del eventos.json publicado
-export const valid = (e) => Boolean(e) && typeof e.url === 'string' && e.url.startsWith(PREFIX)
-  && FECHA.test(e.inicio) && FECHA.test(e.fin) && Object.values(CITIES).includes(e.ciudad)
-  && typeof e.nombre === 'string' && e.nombre.length > 0 && e.nombre.length <= 120;
 
 // Event y sus subtipos de schema.org (MusicEvent, TheaterEvent, Festival…), también en lista
 const isEvent = (n) => Boolean(n) && [].concat(n['@type']).some((t) => typeof t === 'string' && (/Event$/.test(t) || t === 'Festival'));
@@ -111,33 +94,6 @@ export function parseEvent(html, url) {
     return valid(e) ? e : null;
   }
   return undefined;
-}
-
-function cuando({ inicio, fin }) {
-  const [a, b] = [inicio, fin].map((d) => new Date(`${d}T12:00:00Z`));
-  const d = (x) => x.getUTCDate();
-  const m = (x) => MES[x.getUTCMonth()];
-  const y = (x) => x.getUTCFullYear();
-  if (inicio === fin) return { meta: `${d(a)} ${m(a)} ${y(a)}`, big: d(a), mes: m(a), small: `${DIA[a.getUTCDay()]} · ${y(a)}` };
-  if (m(a) === m(b) && y(a) === y(b)) return { meta: `${d(a)}–${d(b)} ${m(a)} ${y(a)}`, big: `${d(a)}–${d(b)}`, mes: m(a), small: y(a) };
-  return { meta: `${d(a)} ${m(a)} – ${d(b)} ${m(b)} ${y(b)}`, big: d(a), mes: m(a), small: y(a) };
-}
-
-export function article(e) {
-  const w = cuando(e);
-  const c = esc(e.ciudad);
-  return `        <article class="blog-post" data-city="${c}" data-kind="evento" data-date="${e.inicio}" data-end="${e.fin}">
-          <div class="blog-date" aria-hidden="true"><b>${w.big}</b><span>${w.mes}</span><small>${w.small}</small></div>
-          <div class="blog-post__img">
-          </div>
-          <div class="blog-post__body">
-            <div class="blog-meta"><span class="blog-chip">Evento</span><span>${c} · ${w.meta}</span></div>
-            <h2 class="blog-post__title"><a href="${esc(e.url)}" target="_blank" rel="noopener noreferrer">${esc(e.nombre)}</a></h2>
-            <p class="blog-post__text">Fechas, boletas y detalles en Tuboleta.</p>
-            <dl class="blog-facts"><div><dt>Ciudad</dt><dd>${c}</dd></div><div><dt>Fuente</dt><dd>Tuboleta</dd></div></dl>
-            <span class="blog-cta" aria-hidden="true">Ver en Tuboleta <i class="ri-arrow-right-line"></i></span>
-          </div>
-        </article>`;
 }
 
 export function region(html, name, body) {
@@ -285,9 +241,11 @@ async function main() {
   // eventos.json guarda todo lo próximo; solo al pintar se quita lo que ya está a mano
   const html = pruneEnded(await readFile('blog.html', 'utf8'));
   const isCurated = curatedBy(html);
-  const shown = eventos.filter((e) => !isCurated(e));
+  // `curado` y GRID viajan en eventos.json: blog.js dibuja la misma cuadrícula al abrir la página
+  const marcados = eventos.map((e) => ({ ...e, curado: isCurated(e) }));
+  const shown = marcados.filter((e) => !e.curado);
   await writeFile('blog.html', region(html, 'grid', shown.slice(0, GRID).map(article).join('\n')));
-  await writeFile('eventos.json', `${JSON.stringify({ generado: new Date().toISOString(), eventos, vistos: state.vistos }, null, 1)}\n`);
+  await writeFile('eventos.json', `${JSON.stringify({ generado: new Date().toISOString(), grid: GRID, eventos: marcados, vistos: state.vistos }, null, 1)}\n`);
   console.log(`${eventos.length} eventos próximos; ${Math.min(shown.length, GRID)} en el blog`);
 }
 

@@ -44,6 +44,7 @@
   let ids = 0;
   function draw(post) {
     const box = post.querySelector('.blog-post__img');
+    if (box?.querySelector('.blog-cover')) return; // ya pintada
     const category = post.querySelector('.blog-chip');
     if (!box || !category) return;
 
@@ -88,13 +89,16 @@
     return cover;
   }
 
-  const covers = [...document.querySelectorAll('.blog-post')].map(draw).filter(Boolean);
-
   // Fuera de pantalla las ondas se detienen: no gastan CPU ni GPU
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((entries) => {
+  const io = 'IntersectionObserver' in window
+    ? new IntersectionObserver((entries) => {
       entries.forEach((entry) => entry.target.classList.toggle('is-paused', !entry.isIntersecting));
-    }, { rootMargin: '80px' });
-    covers.forEach((cover) => io.observe(cover));
-  }
+    }, { rootMargin: '80px' })
+    : null;
+  const paint = () => document.querySelectorAll('.blog-post').forEach((post) => {
+    const cover = draw(post);
+    if (cover && io) io.observe(cover);
+  });
+  paint();
+  document.addEventListener('blog:tarjetas', paint); // blog.js dibuja tarjetas desde eventos.json
 })();

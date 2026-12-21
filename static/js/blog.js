@@ -4,8 +4,38 @@
 // (curados y los de scripts/eventos.mjs). Aquí se ordenan, se esconden los
 // terminados, se reparte quién es destacado y se arman con ellos "Lo último"
 // y "Próximas fechas". Sin JS se ve la cuadrícula en el orden del HTML.
+// Antes de eso se pide /eventos.json y se dibujan las tarjetas automáticas que falten (y se
+// quitan las que ya no estén): el HTML del último build puede ir por detrás del cron de 3 h.
 // ============================================
 import { compararEventos } from './orden-eventos.mjs';
+import { article, valid } from './evento.mjs';
+
+async function sincronizar() {
+  const grid = document.querySelector('.blog-events .blog-grid');
+  if (!grid) return;
+  let data;
+  try {
+    const r = await fetch('/eventos.json', { cache: 'no-cache', signal: AbortSignal.timeout(4000) });
+    if (!r.ok) return;
+    data = await r.json();
+  } catch { return; } // sin red o sin eventos.json: queda lo que trae el HTML
+  if (!Array.isArray(data.eventos)) return;
+
+  const nuevos = data.eventos.filter((e) => valid(e) && !e.curado).slice(0, Number(data.grid) || 9);
+  const urls = new Set(nuevos.map((e) => e.url));
+  const link = (post) => post.querySelector('.blog-post__title a')?.href;
+  const presentes = new Set();
+  grid.querySelectorAll('.blog-post').forEach((post) => {
+    const href = link(post);
+    if (post.hasAttribute('data-auto') && !urls.has(href)) post.remove();
+    else presentes.add(href);
+  });
+  const faltan = nuevos.filter((e) => !presentes.has(new URL(e.url).href));
+  if (!faltan.length) return;
+  grid.insertAdjacentHTML('beforeend', faltan.map(article).join('\n'));
+  document.dispatchEvent(new Event('blog:tarjetas')); // cover.js pinta las portadas nuevas
+}
+await sincronizar();
 
 (() => {
   const grid = document.querySelector('.blog-events .blog-grid');
