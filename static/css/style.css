@@ -89,8 +89,8 @@
      estos fondos fijos. */
   --on-brand: #ffffff;
 
-  /* factory.ai interactive color */
-  --accent-orange-hover: #f97316;
+  /* Color de enlaces, hovers y etiquetas de accion */
+  --action-ink: #c084fc;
 
   /* Dark base palette */
   --bg-dark: #0a0a0a;
@@ -184,6 +184,7 @@ a {
 }
 
 h1, h2, h3, h4 {
+  text-wrap: balance;
   letter-spacing: -0.03em;
   line-height: 1.1;
 }
@@ -248,7 +249,7 @@ body.no-transitions *::after {
 }
 
 .link-arrow:hover {
-  color: var(--accent-orange-hover);
+  color: var(--action-ink);
 }
 
 .link-arrow:hover::after {
@@ -328,8 +329,8 @@ body.no-transitions *::after {
 }
 
 .btn-outline-sm:hover {
-  border-color: var(--accent-orange-hover);
-  color: var(--accent-orange-hover);
+  border-color: var(--action-ink);
+  color: var(--action-ink);
 }
 
 /* Focus styles */
@@ -432,12 +433,12 @@ body.no-transitions *::after {
   left: 0;
   width: 0;
   height: 1px;
-  background: var(--accent-orange-hover);
+  background: var(--action-ink);
   transition: width var(--duration-base) ease-in-out;
 }
 
 .nav-links a:hover {
-  color: var(--accent-orange-hover);
+  color: var(--action-ink);
 }
 
 .nav-links a:hover::after {
@@ -1525,7 +1526,7 @@ body.light-theme .bento-pill--hot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--accent-orange-hover);
+  background: var(--action-ink);
   margin-right: 0.4rem;
   vertical-align: middle;
   animation: footer-dot-pulse 1.8s ease-in-out infinite;
@@ -1642,6 +1643,24 @@ body.light-theme .bento-pill--hot {
   flex: 1;
 }
 
+/* Bloques oscuros en los dos temas: sus hijos usan los tokens oscuros */
+.on-dark {
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.6);
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --accent-ink: var(--accent-cyan);
+  --action-ink: #c084fc;
+  color: var(--text-primary);
+}
+
+.on-dark .section-label,
+body.light-theme .on-dark .section-label {
+  color: var(--text-secondary);
+  background: var(--glass-bg);
+  border-color: var(--glass-border);
+}
+
 /* ============================================
    CTA SECTION — Dark card pre-footer
    ============================================ */
@@ -1652,12 +1671,6 @@ body.light-theme .bento-pill--hot {
 }
 
 .cta-card {
-  /* La tarjeta es oscura en los dos temas: sus hijos usan los tokens oscuros */
-  --text-primary: #ffffff;
-  --text-secondary: rgba(255, 255, 255, 0.5);
-  --glass-bg: rgba(255, 255, 255, 0.05);
-  --glass-border: rgba(255, 255, 255, 0.12);
-  --accent-ink: var(--accent-cyan);
   max-width: 760px;
   margin: 0 auto;
   background: #0a0a0a;
@@ -1673,7 +1686,7 @@ body.light-theme .bento-pill--hot {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: var(--accent-orange-hover);
+  color: var(--action-ink);
   margin-bottom: 1.5rem;
 }
 
@@ -1725,8 +1738,8 @@ body.light-theme .bento-pill--hot {
 }
 
 .footer-badge:hover {
-  color: var(--accent-orange-hover);
-  border-color: var(--accent-orange-hover);
+  color: var(--action-ink);
+  border-color: var(--action-ink);
 }
 
 .footer-grid {
@@ -1779,7 +1792,7 @@ body.light-theme .bento-pill--hot {
 }
 
 .footer-col a:hover {
-  color: var(--accent-orange-hover);
+  color: var(--action-ink);
 }
 
 .footer-col a:hover::after {
@@ -1840,7 +1853,7 @@ body.light-theme .bento-pill--hot {
 }
 
 .footer-social a:hover {
-  color: var(--accent-orange-hover);
+  color: var(--action-ink);
 }
 
 .footer-social a:hover::after {
@@ -2117,8 +2130,8 @@ body.light-theme .bento-pill--hot {
 
 .theme-toggle:hover,
 .tour-replay-btn:hover {
-  border-color: var(--accent-orange-hover);
-  color: var(--accent-orange-hover);
+  border-color: var(--action-ink);
+  color: var(--action-ink);
 }
 
 .theme-icon-light {
@@ -2130,6 +2143,7 @@ body.light-theme .bento-pill--hot {
    ============================================ */
 body.light-theme {
   --accent-ink: #0e7490;
+  --action-ink: var(--brand-purple-ink);
   --grad-brand: linear-gradient(144deg, var(--brand-purple-ink), var(--brand-indigo-ink) 50%, var(--brand-cyan-ink));
   --bg-dark: #fafafa;
   --bg-card: rgba(0, 0, 0, 0.03);
@@ -2299,7 +2313,7 @@ body.light-theme .news-card:hover {
    NAV — Active section link
    ============================================ */
 .nav-links a.nav-active {
-  color: var(--accent-orange-hover);
+  color: var(--action-ink);
 }
 
 .nav-links a.nav-active::after {
@@ -2308,18 +2322,18 @@ body.light-theme .news-card:hover {
 
 /* En claro, #f97316 sobre #fafafa mide ~2,7:1; el naranja oscuro de .bento-pill--hot llega a ~5:1 */
 body.light-theme .nav-links a.nav-active {
-  color: var(--accent-orange-ink);
+  color: var(--action-ink);
 }
 
 body.light-theme .nav-links a::after {
-  background: var(--accent-orange-ink);
+  background: var(--action-ink);
 }
 
 /* El hover del escritorio usaba el mismo naranja claro; en el menú móvil los enlaces
    no cambian de color al pasar el cursor, así que no se toca */
 @media (min-width: 769px) {
   body.light-theme .nav-links a:hover {
-    color: var(--accent-orange-ink);
+    color: var(--action-ink);
   }
 }
 
@@ -2333,11 +2347,11 @@ body.light-theme .nav-links a::after {
   to   { clip-path: circle(150% at var(--vt-origin-x, 50%) var(--vt-origin-y, 10%)); }
 }
 
-::view-transition-new(root) {
+.theme-transition::view-transition-new(root) {
   animation: vt-circle-reveal 0.55s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-::view-transition-old(root) {
+.theme-transition::view-transition-old(root) {
   animation: none;
   z-index: -1;
 }
@@ -3314,6 +3328,9 @@ body.light-theme .auth-page {
    CONFIANZA — banda de dos columnas: texto y lista de garantías
    ============================================================ */
 .trust {
+  background: #0d0b21;
+  box-shadow: 0 0 0 100vmax #0d0b21;
+  clip-path: inset(0 -100vmax);
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
   gap: 3rem;
@@ -3476,7 +3493,10 @@ body.light-theme .auth-page {
 }
 
 .news-countdown b {
-  font-size: 0.95rem;
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  font-weight: 400;
+  line-height: 1;
   font-variant-numeric: tabular-nums;
   color: var(--accent-ink);
 }
@@ -3782,5 +3802,30 @@ body.light-theme .auth-page {
 @media (max-width: 768px) {
   .film {
     padding-inline: var(--px-mobile);
+  }
+}
+
+/* Fundido entre paginas del sitio, sin JS */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+/* Telefono: los eventos se deslizan en horizontal; la siguiente tarjeta asoma */
+@media (max-width: 600px) {
+  .news-grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 85%;
+    gap: 0.75rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    padding-bottom: 0.75rem;
+  }
+
+  .news-card {
+    scroll-snap-align: start;
   }
 }

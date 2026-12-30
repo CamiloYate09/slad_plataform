@@ -31,7 +31,11 @@
       var root = document.documentElement.style;
       root.setProperty('--vt-origin-x', Math.round(rect.left + rect.width / 2) + 'px');
       root.setProperty('--vt-origin-y', Math.round(rect.top + rect.height / 2) + 'px');
-      document.startViewTransition(applyTheme);
+      var html = document.documentElement;
+      html.classList.add('theme-transition');
+      document.startViewTransition(applyTheme).finished.finally(function () {
+        html.classList.remove('theme-transition');
+      });
     } else {
       applyTheme();
     }
