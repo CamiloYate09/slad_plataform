@@ -70,10 +70,18 @@
   --accent-orange: #d97706;
   --accent-cyan: #00ddeb;
 
+  /* Violetas de marca y las variantes oscuras que dan contraste en claro */
+  --brand-purple: #af40ff;
+  --brand-indigo: #5b42f3;
+  --brand-purple-ink: #7c2dbd;
+  --brand-indigo-ink: #4338ca;
+  --brand-cyan-ink: #0891b2;
+  --accent-orange-ink: #b45309;
+
   /* Gradiente de marca. Vive en un token porque lo consumen varias piezas:
      antes cada una lo repetia a mano y en tema claro solo se corregian
      algunas. */
-  --grad-brand: linear-gradient(144deg, #af40ff, #5b42f3 50%, #00ddeb);
+  --grad-brand: linear-gradient(144deg, var(--brand-purple), var(--brand-indigo) 50%, var(--accent-cyan));
 
   /* Texto sobre un fondo de marca (gradiente/acento) que NO cambia con el
      tema. Ojo con --white: pese al nombre se invierte a #0a0a0a en claro,
@@ -167,43 +175,6 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
-  padding: 3px;
-  background-image: linear-gradient(144deg, #af40ff, #5b42f3 50%, #00ddeb);
-}
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: 3px;
-  background: var(--bg-dark);
-  z-index: -1;
-}
-
-/* ============================================
-   BACKGROUND TEXTURE — Diagonal diagonal overlay
-   ============================================ */
-.bg-texture {
-  position: fixed;
-  inset: 3px;
-  background-image: repeating-linear-gradient(
-    -45deg,
-    transparent,
-    transparent 3px,
-    rgba(255, 255, 255, 0.013) 3px,
-    rgba(255, 255, 255, 0.013) 4px
-  );
-  pointer-events: none;
-  z-index: 0;
-}
-
-body.light-theme .bg-texture {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    transparent,
-    transparent 3px,
-    rgba(0, 0, 0, 0.012) 3px,
-    rgba(0, 0, 0, 0.012) 4px
-  );
 }
 
 a {
@@ -303,7 +274,7 @@ body.no-transitions *::after {
   justify-content: center;
   gap: 0.5rem;
   padding: 0.875rem 2rem;
-  background: linear-gradient(135deg, #af40ff 0%, #5b42f3 50%, #00ddeb 100%);
+  background: linear-gradient(135deg, var(--brand-purple) 0%, var(--brand-indigo) 50%, var(--accent-cyan) 100%);
   background-size: 200% 200%;
   color: var(--on-brand);
   font-family: var(--font-sans);
@@ -340,7 +311,7 @@ body.no-transitions *::after {
 }
 
 .btn-primary-sm {
-  background: linear-gradient(135deg, #af40ff, #5b42f3);
+  background: linear-gradient(135deg, var(--brand-purple), var(--brand-indigo));
   color: var(--on-brand);
   border: none;
 }
@@ -616,7 +587,7 @@ body.no-transitions *::after {
 .progress-fill {
   height: 100%;
   width: 40%;
-  background: linear-gradient(90deg, #af40ff, #5b42f3, #00ddeb);
+  background: linear-gradient(90deg, var(--brand-purple), var(--brand-indigo), var(--accent-cyan));
   animation: progress-slide 2s linear infinite;
   will-change: transform;
 }
@@ -683,12 +654,12 @@ body.no-transitions *::after {
 
 .city-map__pin .city-map__core {
   fill: #fff;
-  stroke: #5b42f3;
+  stroke: var(--brand-indigo);
   stroke-width: 1.5;
 }
 
 .city-map__pin .city-map__halo {
-  fill: #af40ff;
+  fill: var(--brand-purple);
   opacity: 0.55;
 }
 
@@ -989,6 +960,10 @@ body.light-theme .city-photo::before {
   margin-bottom: 3rem;
 }
 
+.section-header .section-label {
+  margin-inline: auto;
+}
+
 .section-header h2 {
   font-family: var(--font-serif);
   font-size: var(--fs-h2);
@@ -1138,8 +1113,8 @@ body.light-theme .city-photo::before {
 
 /* El naranja de acento no llega a 4.5:1 sobre fondo claro */
 body.light-theme .bento-pill--hot {
-  border-color: #b45309;
-  color: #b45309;
+  border-color: var(--accent-orange-ink);
+  color: var(--accent-orange-ink);
 }
 
 .bento-row {
@@ -1171,7 +1146,7 @@ body.light-theme .bento-pill--hot {
   background: var(--border-hover);
 }
 
-.bento-dot--purple { background: #af40ff; }
+.bento-dot--purple { background: var(--brand-purple); }
 .bento-dot--cyan { background: var(--accent-cyan); }
 .bento-dot--orange { background: var(--accent-orange); }
 
@@ -1203,7 +1178,7 @@ body.light-theme .bento-pill--hot {
   flex: 1;
   height: 50%;
   border-radius: 4px 4px 0 0;
-  background: linear-gradient(180deg, #5b42f3, transparent);
+  background: linear-gradient(180deg, var(--brand-indigo), transparent);
 }
 
 .bento-bars i:nth-child(1) { height: 40%; }
@@ -1324,7 +1299,7 @@ body.light-theme .bento-pill--hot {
   margin-left: auto;
   padding: 0.35rem 0.8rem;
   border-radius: 999px;
-  background: #5b42f3;
+  background: var(--brand-indigo);
   color: var(--on-brand);
   font-size: var(--fs-xs);
 }
@@ -1715,34 +1690,6 @@ body.light-theme .bento-pill--hot {
   font-family: monospace;
 }
 
-.cta-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.875rem 2.25rem;
-  background: #ffffff;
-  color: #0a0a0a;
-  font-family: var(--font-sans);
-  font-weight: 700;
-  font-size: var(--fs-sm);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  border-radius: 999px;
-  transition: background var(--duration-base), color var(--duration-base), transform var(--duration-fast);
-  min-height: 44px;
-}
-
-.cta-btn:hover {
-  background: var(--accent-orange-hover);
-  color: #ffffff;
-  transform: translateY(-2px);
-}
-
-.cta-btn:focus-visible {
-  outline: 2px solid var(--accent-cyan);
-  outline-offset: 2px;
-}
-
 /* ============================================
    FOOTER — Card style, rounded
    ============================================ */
@@ -1763,7 +1710,7 @@ body.light-theme .bento-pill--hot {
   position: absolute;
   top: -14px;
   left: var(--px-desktop);
-  font-size: 0.8125rem;
+  font-size: var(--fs-sm);
   font-weight: 700;
   padding: 0.375rem 1rem;
   background: var(--bg-footer);
@@ -2179,7 +2126,7 @@ body.light-theme .bento-pill--hot {
    ============================================ */
 body.light-theme {
   --accent-ink: #0e7490;
-  --grad-brand: linear-gradient(144deg, #7c2dbd, #4338ca 50%, #0891b2);
+  --grad-brand: linear-gradient(144deg, var(--brand-purple-ink), var(--brand-indigo-ink) 50%, var(--brand-cyan-ink));
   --bg-dark: #fafafa;
   --bg-card: rgba(0, 0, 0, 0.03);
   --bg-card-hover: rgba(0, 0, 0, 0.06);
@@ -2189,18 +2136,12 @@ body.light-theme {
   --text-secondary: rgba(0, 0, 0, 0.6);
   --border-base: rgba(0, 0, 0, 0.1);
   --border-hover: rgba(0, 0, 0, 0.2);
-  background-image: linear-gradient(144deg, #af40ff, #5b42f3 50%, #00ddeb);
-
   /* Glass + shadow token overrides for light mode */
   --glass-bg: rgba(255, 255, 255, 0.7);
   --glass-border: rgba(0, 0, 0, 0.08);
   --shadow-premium: 0 20px 50px -10px rgba(124, 45, 189, 0.15);
   --shadow-glow: 0 0 30px rgba(67, 56, 202, 0.15);
   --shadow-cyan-glow: 0 0 20px rgba(8, 145, 178, 0.12);
-}
-
-body.light-theme::before {
-  background: #fafafa;
 }
 
 body.light-theme .theme-icon-dark {
@@ -2239,7 +2180,7 @@ body.light-theme .news-tag.tag-green {
 }
 
 body.light-theme .news-tag.tag-cyan {
-  color: #0891b2;
+  color: var(--brand-cyan-ink);
 }
 
 body.light-theme .section-label {
@@ -2249,11 +2190,11 @@ body.light-theme .section-label {
 }
 
 body.light-theme .progress-fill {
-  background: linear-gradient(90deg, #7c2dbd, #4338ca, #0891b2);
+  background: linear-gradient(90deg, var(--brand-purple-ink), var(--brand-indigo-ink), var(--brand-cyan-ink));
 }
 
 body.light-theme #top-progress {
-  background: linear-gradient(90deg, #7c2dbd, #4338ca 50%, #0891b2);
+  background: linear-gradient(90deg, var(--brand-purple-ink), var(--brand-indigo-ink) 50%, var(--brand-cyan-ink));
 }
 
 body.light-theme .hero::before,
@@ -2263,7 +2204,7 @@ body.light-theme .features::before {
 
 /* waitlist counter gradient — light theme */
 body.light-theme .waitlist-count-number {
-  background: linear-gradient(144deg, #7c2dbd, #4338ca 50%, #0891b2);
+  background: linear-gradient(144deg, var(--brand-purple-ink), var(--brand-indigo-ink) 50%, var(--brand-cyan-ink));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -2276,15 +2217,6 @@ body.light-theme .news-card:hover {
   background: rgba(0, 0, 0, 0.05);
 }
 
-body.light-theme .news-card::after {
-  background: linear-gradient(
-    105deg,
-    transparent 30%,
-    rgba(0, 0, 0, 0.05) 50%,
-    transparent 70%
-  );
-}
-
 /* ============================================
    TOP SCROLL PROGRESS BAR
    ============================================ */
@@ -2295,7 +2227,7 @@ body.light-theme .news-card::after {
   left: 0;
   width: 100%;
   height: 3px;
-  background: linear-gradient(90deg, #af40ff, #5b42f3 50%, #00ddeb);
+  background: linear-gradient(90deg, var(--brand-purple), var(--brand-indigo) 50%, var(--accent-cyan));
   z-index: 9999;
   pointer-events: none;
   transform: scaleX(0);
@@ -2372,18 +2304,18 @@ body.light-theme .news-card::after {
 
 /* En claro, #f97316 sobre #fafafa mide ~2,7:1; el naranja oscuro de .bento-pill--hot llega a ~5:1 */
 body.light-theme .nav-links a.nav-active {
-  color: #b45309;
+  color: var(--accent-orange-ink);
 }
 
 body.light-theme .nav-links a::after {
-  background: #b45309;
+  background: var(--accent-orange-ink);
 }
 
 /* El hover del escritorio usaba el mismo naranja claro; en el menú móvil los enlaces
    no cambian de color al pasar el cursor, así que no se toca */
 @media (min-width: 769px) {
   body.light-theme .nav-links a:hover {
-    color: #b45309;
+    color: var(--accent-orange-ink);
   }
 }
 
@@ -2419,13 +2351,6 @@ body.light-theme .nav-links a::after {
   transition-duration: 100ms;
 }
 
-.cta-btn:active {
-  transform: scale(0.96) !important;
-  transition-duration: 100ms !important;
-  box-shadow: none !important;
-  animation: none;
-}
-
 /* T6 — CSS Containment en secciones pesadas (style+paint, sin layout) */
 .cta-section,
 .news {
@@ -2435,59 +2360,6 @@ body.light-theme .nav-links a::after {
 /* ============================================
    ENHANCE-ANIMATION-IMPACT — New styles
    ============================================ */
-
-/* 1.1 — CTA card animated glow border + premium base shadow */
-.cta-card {
-  animation: cta-border-glow 5s ease-in-out infinite;
-  box-shadow: var(--shadow-glow);
-}
-
-@keyframes cta-border-glow {
-  0%,  100% { box-shadow: var(--shadow-glow), 0 0 0 1px rgba(175, 64, 255, 0.45), 0 0 28px rgba(175, 64, 255, 0.15); }
-  33%        { box-shadow: var(--shadow-glow), 0 0 0 1px rgba(91, 66, 243, 0.5),  0 0 32px rgba(91, 66, 243, 0.18); }
-  66%        { box-shadow: var(--shadow-cyan-glow), 0 0 0 1px rgba(0, 221, 235, 0.4),  0 0 28px rgba(0, 221, 235, 0.14); }
-}
-
-/* 1.2 — CTA button glow pulse */
-@keyframes cta-glow-pulse {
-  0%, 100% { box-shadow: 0 0 0 0 transparent; }
-  50%       { box-shadow: 0 0 24px 5px rgba(249, 115, 22, 0.38); }
-}
-
-.cta-btn {
-  animation: cta-glow-pulse 2.8s ease-in-out infinite;
-}
-
-.cta-btn:hover {
-  animation: none;
-  box-shadow: 0 4px 22px rgba(249, 115, 22, 0.45);
-}
-
-/* 1.3 — Shine sweep on .news-card */
-.news-card {
-  position: relative;
-  overflow: hidden;
-}
-
-.news-card::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    105deg,
-    transparent 30%,
-    rgba(255, 255, 255, 0.065) 50%,
-    transparent 70%
-  );
-  transform: translateX(-100%);
-  transition: transform 0.55s ease;
-  pointer-events: none;
-  border-radius: inherit;
-}
-
-.news-card:hover::after {
-  transform: translateX(100%);
-}
 
 /* 1.5 — Section label reveal: main.js adds the class (never without JS or
    with reduced motion) and .is-revealed when the label comes into view. */
@@ -2531,19 +2403,6 @@ body.light-theme .nav-links a::after {
 }
 
 /* Light theme adaptations */
-body.light-theme .cta-btn {
-  animation: cta-glow-pulse-light 2.8s ease-in-out infinite;
-}
-
-@keyframes cta-glow-pulse-light {
-  0%, 100% { box-shadow: 0 0 0 0 transparent; }
-  50%       { box-shadow: 0 0 22px 4px rgba(67, 56, 202, 0.25); }
-}
-
-body.light-theme .cta-btn:hover {
-  animation: none;
-}
-
 /* ============================================
    REDUCED MOTION
    ============================================ */
@@ -2564,23 +2423,10 @@ body.light-theme .cta-btn:hover {
     animation: none;
   }
 
-  /* Disable new animations for reduced-motion */
-  .cta-card {
-    animation: none;
-  }
-
-  .cta-btn {
-    animation: none;
-  }
-
   /* Stop the view-transition */
   ::view-transition-new(root),
   ::view-transition-old(root) {
     animation: none;
-  }
-
-  .news-card::after {
-    display: none;
   }
 
   /* Show labels immediately (no clip reveal) */
@@ -2791,7 +2637,6 @@ body.light-theme .legal-page {
     background-image: none;
   }
 
-  body::before,
   #navbar,
   .footer {
     display: none;
@@ -3204,7 +3049,7 @@ body.light-theme .auth-page {
 
 .tour-count {
   margin: 0 0 0.35rem;
-  font-size: 0.75rem;
+  font-size: var(--fs-xs);
   color: var(--accent-ink);
   font-weight: 600;
   text-transform: uppercase;
@@ -3235,7 +3080,7 @@ body.light-theme .auth-page {
 .tour-btn {
   padding: 0.45rem 0.9rem;
   border-radius: var(--radius-xs);
-  font-size: 0.8125rem;
+  font-size: var(--fs-sm);
   font-weight: 600;
   cursor: pointer;
   transition: all var(--duration-fast) ease;
@@ -3420,21 +3265,13 @@ body.light-theme .auth-page {
 
 /* El botón conserva su tamaño dentro de la píldora (en móvil el del hero
    pasaba a ancho completo) */
-.signup-capture .btn-primary,
-.signup-capture .cta-btn {
+.signup-capture .btn-primary {
   flex: none;
   width: auto;
 }
 
 .signup-capture--cta {
   margin: 0 auto;
-}
-
-/* The final CTA's button is the uppercase .cta-btn: a little less padding
-   inside the pill, so the field keeps its room */
-.signup-capture .cta-btn {
-  padding-left: 1.5rem;
-  padding-right: 1.5rem;
 }
 
 /* On a phone, field and button are stacked: side by side the field was down
@@ -3452,8 +3289,7 @@ body.light-theme .auth-page {
     padding: 0 1rem;
   }
 
-  .signup-capture .btn-primary,
-  .signup-capture .cta-btn {
+  .signup-capture .btn-primary {
     width: 100%;
     justify-content: center;
   }
@@ -3484,7 +3320,11 @@ body.light-theme .auth-page {
 }
 
 .trust-copy h2 {
+  font-family: var(--font-serif);
   font-size: var(--fs-h2);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
   margin: 1rem 0;
 }
 
