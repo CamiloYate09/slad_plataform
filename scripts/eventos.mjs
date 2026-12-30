@@ -41,11 +41,17 @@ const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Bogota
 // El orden vive en static/js/orden-eventos.mjs, que también usa blog.js
 export const order = (a, b, hoy = today) => compararEventos(a, b, hoy);
 
+// Municipios que cuentan como la ciudad. Solo si el texto es el nombre del municipio:
+// "bello" suelto en el nombre de un recinto no es el municipio de Bello.
+const METRO = { envigado: CITIES.medellin, sabaneta: CITIES.medellin, itagui: CITIES.medellin, bello: CITIES.medellin };
+// Al cambiar qué ciudades entran, subir: las fichas descartadas se vuelven a leer
+const REGLAS = 2;
+
 // La ciudad como palabra en cualquier parte del texto: "Bogotá D.C.", "Teatro Colsubsidio, Bogotá"
 export function city(name) {
   const k = ` ${key(name)} `;
   const hit = Object.keys(CITIES).find((c) => k.includes(` ${c} `));
-  return hit ? CITIES[hit] : null;
+  return hit ? CITIES[hit] : METRO[k.trim()] ?? null;
 }
 
 // location puede ser City, Place con address, texto o una lista de ellos
@@ -137,6 +143,12 @@ export function curatedBy(html) {
   return (e) => hrefs.has(e.url) || titles.some((t) => ` ${key(e.nombre)} `.includes(` ${t} `));
 }
 
+// Con reglas nuevas solo siguen vistas las fichas publicadas; el resto se revisa otra vez
+export function soloPublicadas(vistos, eventos) {
+  const urls = new Set(eventos.map((e) => e.url));
+  return Object.fromEntries(Object.entries(vistos).filter(([u]) => urls.has(u)));
+}
+
 // El estado vive en el sitio publicado; se pide saltando la caché del CDN (max-age=600),
 // o un push justo después de un cron publicaría el estado anterior.
 // 404 = nunca se publicó: solo se acepta con INIT=1 (ejecución manual). En cron o push,
@@ -148,7 +160,9 @@ async function loadState() {
       if (r.status === 404 && process.env.INIT === '1') return { eventos: [], vistos: {} };
       if (!r.ok) throw new Error(`HTTP ${r.status}${r.status === 404 ? ' (primer run: lánzalo a mano desde Actions)' : ''}`);
       const data = await r.json();
-      return { eventos: Array.isArray(data.eventos) ? data.eventos : [], vistos: data.vistos && typeof data.vistos === 'object' ? data.vistos : {} };
+      const eventos = Array.isArray(data.eventos) ? data.eventos : [];
+      const vistos = data.vistos && typeof data.vistos === 'object' ? data.vistos : {};
+      return { eventos, vistos: data.reglas === REGLAS ? vistos : soloPublicadas(vistos, eventos) };
     } catch (err) {
       if (i === 3) throw new Error(`No se pudo leer ${SITE}: ${err.message}`);
       await sleep(5000);
@@ -245,7 +259,7 @@ async function main() {
   const marcados = eventos.map((e) => ({ ...e, curado: isCurated(e) }));
   const shown = marcados.filter((e) => !e.curado);
   await writeFile('blog.html', region(html, 'grid', shown.slice(0, GRID).map(article).join('\n')));
-  await writeFile('eventos.json', `${JSON.stringify({ generado: new Date().toISOString(), grid: GRID, eventos: marcados, vistos: state.vistos }, null, 1)}\n`);
+  await writeFile('eventos.json', `${JSON.stringify({ generado: new Date().toISOString(), reglas: REGLAS, grid: GRID, eventos: marcados, vistos: state.vistos }, null, 1)}\n`);
   console.log(`${eventos.length} eventos próximos; ${Math.min(shown.length, GRID)} en el blog`);
 }
 

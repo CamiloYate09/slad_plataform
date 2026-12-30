@@ -1,7 +1,7 @@
 // node scripts/eventos.test.mjs — sin red; falla si se rompe el parseo, el filtro de ciudad, el escape o los duplicados.
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { city, day, parseEvent, article, region, valid, curatedBy, order, pruneEnded } from './eventos.mjs';
+import { soloPublicadas, city, day, parseEvent, article, region, valid, curatedBy, order, pruneEnded } from './eventos.mjs';
 
 const ld = (o) => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': [o] })}</script>`;
 const url = 'https://www.tuboleta.com/es/eventos/x';
@@ -52,6 +52,10 @@ assert.ok(valid(ev));
 assert.ok(!valid({ ...ev, url: 'javascript:alert(1)' }), 'eventos.json manipulado: enlace ajeno');
 assert.ok(!valid({ ...ev, inicio: '2027-01-01" onmouseover="x' }), 'eventos.json manipulado: fecha');
 assert.ok(!valid({ ...ev, ciudad: 'Cali' }));
+for (const m of ['Envigado', 'Sabaneta', 'Itagüí', 'Bello']) assert.equal(city(m), 'Medellín', m);
+assert.equal(city('Teatro Bello Horizonte'), null);
+assert.equal(city('Rionegro'), null);
+assert.deepEqual(soloPublicadas({ a: '1', b: '2' }, [{ url: 'b' }]), { b: '2' });
 for (const nombre of ['PARQUEADERO ESTADIO EL CAMPÍN', 'ABONOS SANTA FE 2027-1', 'Abono Temporada']) {
   assert.ok(!valid({ ...ev, nombre }), `no es un plan: ${nombre}`);
 }
