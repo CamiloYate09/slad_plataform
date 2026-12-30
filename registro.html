@@ -53,9 +53,11 @@
       <p class="auth-sub">Una cuenta, todas las ciudades.</p>
     </header>
 
+    <p class="auth-aviso">Las cuentas abren muy pronto. Mientras tanto, <a href="/agenda.html">mira los planes de tu ciudad</a> sin registrarte.</p>
     <p class="auth-aviso" data-auth-aviso role="status" hidden></p>
 
     <form class="auth-form" data-auth="registro" novalidate>
+      <fieldset class="auth-pausa" disabled>
       <div class="auth-field">
         <label for="email">Correo electrónico</label>
         <input
@@ -101,6 +103,7 @@
 
       <button type="submit" class="auth-submit">Crear cuenta</button>
       <p class="auth-status" data-auth-status role="status" aria-live="polite"></p>
+      </fieldset>
     </form>
 
     <div class="auth-oauth" data-auth-oauth hidden>

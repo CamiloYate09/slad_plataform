@@ -15,9 +15,9 @@
       body: 'Ciudades, eventos, conciertos, avisos y personas: cada tarjeta muestra cómo se ve esa parte de la app.',
     },
     {
-      selector: '.hero-actions .signup-capture',
-      title: 'Crea tu cuenta',
-      body: 'Escribe tu correo y sigue con el registro: el correo ya va puesto. Es gratis.',
+      selector: '.hero-actions .btn-primary',
+      title: 'Mira los planes',
+      body: 'Elige tu ciudad y marca los planes a los que vas. No necesitas cuenta.',
     },
   ];
 

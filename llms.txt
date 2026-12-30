@@ -2,7 +2,7 @@
 
 > La primera red social creada en Colombia. CityStream conecta a las personas con su ciudad: eventos, comunidades, conciertos y experiencias locales — todo en una sola app pensada para colombianos.
 
-CityStream esta actualmente en fase de pre-lanzamiento; ya puedes crear tu cuenta en https://citystream.tech/registro.html. La plataforma sera lanzada inicialmente en Bogota, Medellin y Cartagena; Cali y Barranquilla llegan despues.
+CityStream esta actualmente en fase de pre-lanzamiento; las cuentas abren muy pronto. La plataforma sera lanzada inicialmente en Bogota, Medellin y Cartagena; Cali y Barranquilla llegan despues.
 
 ## Que es CityStream
 
@@ -16,7 +16,6 @@ CityStream esta actualmente en fase de pre-lanzamiento; ya puedes crear tu cuent
 - [Pagina principal](https://citystream.tech/)
 - [Funcionalidades](https://citystream.tech/#features)
 - [Ciudades y planes](https://citystream.tech/#ciudades)
-- [Crear cuenta](https://citystream.tech/registro.html)
 - [Contacto](https://citystream.tech/#contacto)
 
 ## Ciudades cubiertas en el lanzamiento

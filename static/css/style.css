@@ -3829,3 +3829,16 @@ body.light-theme .auth-page {
     scroll-snap-align: start;
   }
 }
+
+/* Registro cerrado (registro.html): el fieldset conserva la separación del formulario */
+.auth-pausa {
+  display: contents;
+}
+
+.auth-pausa:disabled {
+  opacity: 0.55;
+}
+
+.auth-oauth[hidden] {
+  display: none;
+}

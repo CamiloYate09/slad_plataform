@@ -56,3 +56,34 @@
 .agenda-fin button {
   margin-top: 1rem;
 }
+
+.agenda-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.agenda-acciones button {
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.agenda-voy[aria-pressed="true"] {
+  background: var(--accent-ink);
+  border-color: var(--accent-ink);
+  color: var(--bg-base);
+}
+
+.agenda-voy[aria-pressed="true"]::after {
+  content: " ✓";
+}
+
+.mis-planes {
+  margin-bottom: 2.5rem;
+}
+
+.mis-planes > p {
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+}
