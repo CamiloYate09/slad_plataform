@@ -1675,7 +1675,6 @@ body.light-theme .bento-pill--hot {
   letter-spacing: 0.12em;
   color: var(--accent-orange-hover);
   margin-bottom: 1.5rem;
-  font-family: monospace;
 }
 
 .cta-card h2 {
