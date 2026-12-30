@@ -17,10 +17,14 @@ const DIA = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
 
 export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
+// Tuboleta también vende cosas que no son planes
+const NO_ES_PLAN = /^(parqueadero|abonos?)\b/i;
+
 // Las mismas reglas para lo recién leído y para lo que vuelve del eventos.json publicado
 export const valid = (e) => Boolean(e) && typeof e.url === 'string' && e.url.startsWith(PREFIX)
   && FECHA.test(e.inicio) && FECHA.test(e.fin) && Object.values(CITIES).includes(e.ciudad)
-  && typeof e.nombre === 'string' && e.nombre.length > 0 && e.nombre.length <= 120;
+  && typeof e.nombre === 'string' && e.nombre.length > 0 && e.nombre.length <= 120
+  && !NO_ES_PLAN.test(e.nombre);
 
 function cuando({ inicio, fin }) {
   const [a, b] = [inicio, fin].map((d) => new Date(`${d}T12:00:00Z`));

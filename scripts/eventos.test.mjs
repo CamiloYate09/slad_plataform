@@ -52,6 +52,10 @@ assert.ok(valid(ev));
 assert.ok(!valid({ ...ev, url: 'javascript:alert(1)' }), 'eventos.json manipulado: enlace ajeno');
 assert.ok(!valid({ ...ev, inicio: '2027-01-01" onmouseover="x' }), 'eventos.json manipulado: fecha');
 assert.ok(!valid({ ...ev, ciudad: 'Cali' }));
+for (const nombre of ['PARQUEADERO ESTADIO EL CAMPÍN', 'ABONOS SANTA FE 2027-1', 'Abono Temporada']) {
+  assert.ok(!valid({ ...ev, nombre }), `no es un plan: ${nombre}`);
+}
+assert.ok(valid({ ...ev, nombre: 'COMBO FAMILIAR' }));
 
 const html = article({ ...ev, nombre: '<script>alert(1)</script>' });
 assert.ok(!html.includes('<script>'), 'el nombre de terceros se escapa');

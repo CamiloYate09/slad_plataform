@@ -1,0 +1,58 @@
+/* Agenda: una sola columna de lectura. Reutiliza .blog, .blog-head y .blog-filter (blog.css). */
+.agenda {
+  max-width: 720px;
+}
+
+.agenda .blog-filter {
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.agenda-dia h2 {
+  margin: 2rem 0 0.75rem;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 400;
+}
+
+.agenda-dia h2::first-letter {
+  text-transform: uppercase;
+}
+
+.agenda-dia ul {
+  list-style: none;
+}
+
+.agenda-item {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border-base);
+}
+
+.agenda-item a {
+  display: block;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.agenda-item a:hover {
+  color: var(--accent-ink);
+}
+
+.agenda-item span {
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+}
+
+.agenda-fin {
+  margin-top: 2.5rem;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.agenda-fin p:empty {
+  display: none;
+}
+
+.agenda-fin button {
+  margin-top: 1rem;
+}

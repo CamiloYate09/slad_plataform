@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Agenda de planes en Bogotá, Medellín y Cartagena, con principio y final." />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <link rel="canonical" href="https://citystream.tech/blog.html" />
+
+  <meta property="og:title" content="Blog — Eventos y conciertos en Colombia | CityStream" />
+  <meta property="og:description" content="Eventos, conciertos y fechas de Bogotá, Medellín y Cartagena, con lo más relevante primero." />
+  <meta property="og:url" content="https://citystream.tech/blog.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://citystream.tech/image/og-image.jpg" />
+  <meta property="og:locale" content="es_CO" />
+  <meta property="og:site_name" content="CityStream" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="image/favicon-32x32.png" type="image/png" />
+  <link rel="apple-touch-icon" href="image/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+
+  <link rel="preload" href="static/fonts/Geist-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="static/fonts/Bricolage-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="static/css/style.min.css" />
+  <link rel="stylesheet" href="static/css/blog.css" />
+<link rel="stylesheet" href="static/css/agenda.css" />
+
+  <title>Agenda de tu ciudad | CityStream</title>
+
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="
+    default-src 'none';
+    script-src 'self'
+      https://static.cloudflareinsights.com;
+    style-src 'self' 'unsafe-inline';
+    font-src 'self';
+    img-src 'self' data:;
+    connect-src 'self'
+      https://cloudflareinsights.com;
+    media-src 'self';
+    manifest-src 'self';
+    worker-src 'self';
+    frame-src 'none';
+    frame-ancestors 'none';
+    base-uri 'self';
+    form-action 'none';
+  " />
+  </head>
+<body>
+<script src="static/js/theme.js"></script>
+<div id="top-progress" aria-hidden="true"></div>
+<a href="#agenda" class="skip-link">Saltar al contenido principal</a>
+
+<!-- Navbar -->
+<nav id="navbar" aria-label="Navegacion principal">
+  <a href="/" class="nav-logo" title="CityStream - Ir al inicio">
+    <picture>
+      <source srcset="static/img/citystream-mark.avif" type="image/avif" />
+      <source srcset="static/img/citystream-mark.webp" type="image/webp" />
+      <img src="static/img/citystream-mark.png" alt="" width="57" height="28" />
+    </picture>
+    CityStream 🇨🇴
+  </a>
+  <ul class="nav-links">
+    <li><a href="/#features">Características</a></li>
+    <li><a href="/#ciudades">Ciudades</a></li>
+    <li><a href="/blog.html">Blog</a></li>
+    <li><a href="/#contacto">Contacto</a></li>
+    <li class="nav-links__mobile"><a href="/login.html">Iniciar sesión</a></li>
+  </ul>
+  <div class="nav-cta">
+    <button class="theme-toggle" aria-label="Cambiar tema" title="Cambiar tema">
+      <i class="ri-moon-line theme-icon-dark" aria-hidden="true"></i>
+      <i class="ri-sun-line theme-icon-light" aria-hidden="true"></i>
+    </button>
+    <a href="/login.html" class="btn-outline-sm">Iniciar sesión</a>
+    <a href="/registro.html" class="btn-primary-sm">Crear cuenta</a>
+  </div>
+  <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false">
+    <i class="ri-menu-line" aria-hidden="true"></i>
+  </button>
+</nav>
+
+<!-- Mobile menu overlay -->
+<div class="nav-overlay" aria-hidden="true"></div>
+
+
+
+<main class="blog agenda" id="agenda">
+  <header class="blog-head">
+    <span class="section-label">Agenda</span>
+    <h1>Planes en <em>tu ciudad</em></h1>
+    <p>Ordenados por fecha. La lista tiene final.</p>
+  </header>
+
+  <div class="blog-filter" role="group" aria-label="Elegir ciudad" hidden></div>
+  <noscript><p class="agenda-fin">La agenda necesita JavaScript. Puedes ver los eventos en el <a href="/blog.html">blog</a>.</p></noscript>
+  <p class="agenda-fin" id="agenda-estado" role="status"></p>
+  <div id="agenda-lista"></div>
+  <div class="agenda-fin">
+    <p id="agenda-cierre" tabindex="-1"></p>
+    <button type="button" class="btn-outline-sm" id="agenda-mas" hidden></button>
+  </div>
+</main>
+
+<footer class="footer" id="contacto" aria-label="Información de contacto">
+  <a href="/#inicio" class="footer-badge"><span class="footer-badge-dot" aria-hidden="true"></span>CityStream</a>
+
+  <div class="footer-dot-eyes" aria-hidden="true">
+    <span class="footer-dot-eye"></span>
+    <span class="footer-dot-eye"></span>
+  </div>
+
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h2 class="footer-title">CityStream</h2>
+      <ul>
+        <li><a href="/#inicio">Inicio</a></li>
+        <li><a href="/#features">Características</a></li>
+        <li><a href="/#ciudades">Ciudades</a></li>
+        <li><a href="/blog.html">Blog</a></li>
+        <li><a href="/#contacto">Contacto</a></li>
+        <li><a href="/login.html">Iniciar sesión</a></li>
+        <li><a href="/registro.html">Crear cuenta</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h2 class="footer-title">Ciudades</h2>
+      <ul>
+        <li><a href="/#ciudades" data-city="bogota">Bogotá</a></li>
+        <li><a href="/#ciudades" data-city="medellin">Medellín</a></li>
+        <li><a href="/#ciudades" data-city="cartagena">Cartagena</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h2 class="footer-title">Legal</h2>
+      <ul>
+        <li><a href="/terminos.html">Términos de Uso</a></li>
+        <li><a href="/privacidad.html">Privacidad</a></li>
+        <li><a href="/privacidad.html">Cookies</a></li>
+      </ul>
+      <p class="footer-compliance">
+        <i class="ri-shield-check-line" aria-hidden="true"></i>
+        Cumplimos la Ley 1581 de 2012 · <a href="/privacidad.html">Habeas Data</a>
+      </p>
+    </div>
+    <div class="footer-col">
+      <h2 class="footer-title">Contacto</h2>
+      <ul>
+        <li><a href="mailto:citystreamCO@pm.me">citystreamCO@pm.me</a></li>
+        <li><a href="mailto:citystreamCO@pm.me">Soporte</a></li>
+        <li><a href="/#preguntas">Preguntas frecuentes</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; 2026 CityStream. Todos los derechos reservados.</p>
+    <nav class="footer-social" aria-label="Redes sociales">
+      <a href="https://www.youtube.com/@CityStream-CO" target="_blank" rel="noopener noreferrer">YouTube</a>,
+      <a href="https://www.facebook.com/citystream" target="_blank" rel="noopener noreferrer">Facebook</a>,
+      <a href="https://www.instagram.com/citystream.co/" target="_blank" rel="noopener noreferrer">Instagram</a>,
+      <a href="https://twitter.com/citystream" target="_blank" rel="noopener noreferrer">Twitter</a>
+    </nav>
+  </div>
+</footer>
+
+<script defer src="static/js/main.js"></script>
+<script type="module" src="static/js/agenda.js"></script>
+</body>
+</html>
